@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 600" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="1160" height="600" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <text x="40" y="38" font-size="19" font-weight="bold" fill="#0f172a">Strict PHP 8.3 PDPA Consent Ledger, HMAC Pseudonymization &amp; SHA-256 Hash Chain</text>
+  <text x="40" y="60" font-size="12.5" fill="#475569">Thailand PDPA B.E. 2562 Controls  |  PDO SQLite ACID Transactions  |  Cryptographic Tamper Detection</text>
+
+  <!-- Left: API Requests -->
+  <rect x="40" y="95" width="285" height="190" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="56" y="123" font-size="13.5" font-weight="bold" fill="#1e3a8a">REST API Endpoints (HTTP JSON)</text>
+  <text x="56" y="150" font-size="12" fill="#1e293b">• POST /api/consents (Grant/Withdraw)</text>
+  <text x="56" y="175" font-size="12" fill="#1e293b">• GET /api/consents?subject=...</text>
+  <text x="56" y="200" font-size="12" fill="#1e293b">• POST /api/dsar (30-Day SLA Ticket)</text>
+  <text x="56" y="225" font-size="12" fill="#1e293b">• GET /api/audit/verify (Chain Audit)</text>
+  <text x="56" y="253" font-size="12" font-weight="bold" fill="#1d4ed8">• Strict Types + Enums + Readonly DTOs</text>
+
+  <rect x="40" y="330" width="285" height="185" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="56" y="358" font-size="13.5" font-weight="bold" fill="#9a3412">PDPA Security Controls</text>
+  <text x="56" y="385" font-size="12" fill="#1e293b">• Zero Raw PII Stored on Disk</text>
+  <text x="56" y="410" font-size="12" fill="#1e293b">• Env Secret Key (PDPA_PEPPER_KEY)</text>
+  <text x="56" y="435" font-size="12" fill="#1e293b">• Prepared PDO SQL (Zero Injection)</text>
+  <text x="56" y="460" font-size="12" fill="#1e293b">• Statutory 30-Day DSAR Window</text>
+  <text x="56" y="485" font-size="12" font-weight="bold" fill="#c2410c">• Append-Only Immutable History</text>
+
+  <!-- Center: PHP 8.3 Core Service -->
+  <rect x="415" y="85" width="330" height="475" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="2" stroke-dasharray="7,5"/>
+  <text x="435" y="112" font-size="13.5" font-weight="bold" fill="#0f172a">PHP 8.3 Service Layer (src/)</text>
+
+  <rect x="435" y="130" width="290" height="112" rx="6" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.8"/>
+  <text x="450" y="155" font-size="13" font-weight="bold" fill="#581c87">1. HMAC-SHA256 Pseudonymizer</text>
+  <text x="450" y="179" font-size="12" fill="#1e293b">• Normalizes Email / Citizen ID</text>
+  <text x="450" y="201" font-size="12" fill="#1e293b">• Computes Keyed HMAC Digest</text>
+  <text x="450" y="223" font-size="12" fill="#1e293b">• Deterministic Lookup Without PII</text>
+
+  <line x1="580" y1="242" x2="580" y2="276" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="435" y="280" width="290" height="118" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.8"/>
+  <text x="450" y="305" font-size="13" font-weight="bold" fill="#854d0e">2. SHA-256 Chain Builder (ACID)</text>
+  <text x="450" y="329" font-size="12" fill="#1e293b">• BEGIN IMMEDIATE SQLite Lock</text>
+  <text x="450" y="351" font-size="12" fill="#1e293b">• Fetches Latest Tail entry_hash</text>
+  <text x="450" y="373" font-size="12" fill="#92400e" font-weight="bold">• H_n = SHA256(H_n-1 || Payload)</text>
+
+  <line x1="580" y1="398" x2="580" y2="430" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="435" y="434" width="290" height="108" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="450" y="459" font-size="13" font-weight="bold" fill="#14532d">3. Cryptographic Chain Verifier</text>
+  <text x="450" y="483" font-size="12" fill="#1e293b">• Recomputes Genesis -&gt; Tail Hashes</text>
+  <text x="450" y="505" font-size="12" fill="#1e293b">• Detects Row Mutation or Gap</text>
+  <text x="450" y="525" font-size="12" fill="#15803d" font-weight="bold">• Pinpoints Exact Corrupted seq ID</text>
+
+  <!-- Right: SQLite Ledger -->
+  <rect x="830" y="100" width="290" height="205" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="846" y="128" font-size="13.5" font-weight="bold" fill="#991b1b">SQLite WAL Store (pdpa_ledger.sqlite)</text>
+  <text x="846" y="155" font-size="12" fill="#1e293b">• Table: consent_ledger (Append-Only)</text>
+  <text x="846" y="179" font-size="12" fill="#1e293b">  - prev_hash (64-hex link)</text>
+  <text x="846" y="201" font-size="12" fill="#1e293b">  - entry_hash (64-hex seal)</text>
+  <text x="846" y="227" font-size="12" fill="#1e293b">• Table: dsar_requests (SLA Queue)</text>
+  <text x="846" y="253" font-size="12" font-weight="bold" fill="#b91c1c">• WAL Mode + Foreign Key Pragma</text>
+
+  <rect x="830" y="345" width="290" height="195" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <text x="846" y="373" font-size="13.5" font-weight="bold" fill="#0c4a6e">Compliance &amp; Audit Outputs</text>
+  <text x="846" y="400" font-size="12" fill="#1e293b">• Active Consent State per Purpose</text>
+  <text x="846" y="425" font-size="12" fill="#1e293b">• DSAR SLA Remaining Days Alert</text>
+  <text x="846" y="450" font-size="12" fill="#1e293b">• Cryptographic Integrity Proof JSON</text>
+  <text x="846" y="478" font-size="12" font-weight="bold" fill="#0369a1">• Verified via CLI Tamper Suite</text>
+
+  <!-- Connectors -->
+  <line x1="325" y1="185" x2="432" y2="185" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="342" y="176" font-size="11" font-weight="bold" fill="#1d4ed8">HTTP JSON</text>
+
+  <path d="M 725 340 L 780 340 L 780 200 L 827 200" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr)"/>
+  <text x="736" y="190" font-size="11" font-weight="bold" fill="#b91c1c">PDO ACID</text>
+
+  <line x1="725" y1="485" x2="827" y2="485" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="742" y="475" font-size="11" font-weight="bold" fill="#15803d">Audit Proof</text>
+</svg>
